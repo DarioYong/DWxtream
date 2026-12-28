@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="MainScene" extends="Scene">
+    <interface>
+        <field id="exitApp" type="boolean" value="false" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/source/utils/FormatUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Registry.brs" />
+    <script type="text/brightscript" uri="pkg:/components/MainScene.brs" />
+
+    <children>
+        <!-- Kodi Estuary Global Background -->
+        <Poster width="1920" height="1080" uri="pkg:/images/bg_estuary.png" />
+
+        <!-- Main App Shell (visible once authenticated) -->
+        <Group id="appShell" visible="false">
+            <!-- Top Status Bar -->
+            <Rectangle width="1920" height="84" color="#07111BE8" />
+            <Rectangle translation="[0, 82]" width="1920" height="2" color="#12A0E755" />
+
+            <Poster translation="[26, 12]" width="248" height="58" uri="pkg:/images/logo_dwxtream.png" />
+            <Label id="sectionHeader" translation="[340, 18]" width="760" height="48" color="#FFFFFFFF" vertAlign="center" text="Inicio">
+                <Font role="font" uri="font:LargeBoldSystemFont" size="30" />
+            </Label>
+
+            <!-- Connection Status + Clock -->
+            <Rectangle translation="[1320, 34]" width="14" height="14" color="#22C55EFF" />
+            <Label id="topUserLabel" translation="[1346, 22]" width="350" height="40" color="#9AB6CCFF" vertAlign="center" ellipsizeOnBoundary="true" text="">
+                <Font role="font" uri="font:SmallBoldSystemFont" size="21" />
+            </Label>
+            <Label id="clockLabel" translation="[1710, 18]" width="174" height="48" color="#4FD1FFFF" horizAlign="right" vertAlign="center" text="00:00">
+                <Font role="font" uri="font:LargeBoldSystemFont" size="32" />
+            </Label>
+
+            <!-- Left Kodi Estuary Sidebar -->
+            <Rectangle translation="[0, 84]" width="310" height="932" color="#08131EE8" />
+            <Rectangle translation="[309, 84]" width="1" height="932" color="#1A354DFF" />
+
+            <MarkupList id="sidebarList" translation="[0, 108]"
+                        itemComponentName="SidebarItem"
+                        itemSize="[310, 76]"
+                        itemSpacing="[0, 6]"
+                        numRows="7"
+                        drawFocusFeedback="false"
+                        vertFocusAnimationStyle="floatingFocus" />
+
+            <!-- Main Content Area (1610 x 932) -->
+            <Group id="contentArea" translation="[310, 84]">
+                <HomeView id="homeView" visible="false" />
+                <LiveTVView id="liveView" visible="false" />
+                <CatalogView id="vodView" mediaMode="vod" visible="false" />
+                <CatalogView id="seriesView" mediaMode="series" visible="false" />
+                <FavoritesView id="favoritesView" visible="false" />
+                <SearchView id="searchView" visible="false" />
+                <SettingsView id="settingsView" visible="false" />
+                <DetailView id="detailView" visible="false" />
+            </Group>
+
+            <!-- Bottom Kodi Footer Hint Bar -->
+            <Rectangle translation="[0, 1016]" width="1920" height="64" color="#060D15F0" />
+            <Rectangle translation="[0, 1016]" width="1920" height="1" color="#162E42FF" />
+            <Label id="footerHints" translation="[36, 1024]" width="1848" height="48" color="#8AA8C0FF" vertAlign="center"
+                   text="OK: Seleccionar   |   ◄: Menu Kodi   |   *: Favorito   |   Back: Volver">
+                <Font role="font" uri="font:SmallSystemFont" size="20" />
+            </Label>
+        </Group>
+
+        <!-- Full-screen Login / Server Setup -->
+        <LoginView id="loginView" visible="false" />
+
+        <!-- Full-screen Video Player -->
+        <PlayerView id="playerView" visible="false" />
+
+        <!-- Toast Notification Pill -->
+        <Group id="toastGroup" translation="[620, 932]" visible="false">
+            <Rectangle width="680" height="62" color="#0A1B2AF2" />
+            <Rectangle width="680" height="4" color="#4FD1FFFF" />
+            <Label id="toastLabel" width="680" height="62" color="#FFFFFFFF" horizAlign="center" vertAlign="center" text="">
+                <Font role="font" uri="font:SmallBoldSystemFont" size="22" />
+            </Label>
+        </Group>
+
+        <!-- Timers -->
+        <Timer id="clockTimer" duration="20.0" repeat="true" />
+        <Timer id="toastTimer" duration="2.8" repeat="false" />
+    </children>
+</component>

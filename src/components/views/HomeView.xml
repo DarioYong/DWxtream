@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="HomeView" extends="Group">
+    <interface>
+        <field id="accountInfo" type="assocarray" onChange="onAccountInfoChange" />
+        <field id="recentsData" type="array" onChange="onRecentsChange" />
+        <field id="favoritesCount" type="integer" value="0" onChange="onStatsChange" />
+        <field id="navigateSection" type="string" alwaysNotify="true" />
+        <field id="selectItem" type="assocarray" alwaysNotify="true" />
+        <field id="exitLeft" type="boolean" alwaysNotify="true" />
+        <function name="focusView" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/source/utils/FormatUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/views/HomeView.brs" />
+
+    <children>
+        <!-- Hero Server Banner (Kodi Estuary style) -->
+        <Rectangle translation="[36, 28]" width="1538" height="196" color="#0F2131E0" />
+        <Rectangle translation="[36, 28]" width="6" height="196" color="#12A0E7FF" />
+
+        <Label id="welcomeTitle" translation="[72, 48]" width="1020" height="48" color="#FFFFFFFF" text="Bienvenido a DWxtream">
+            <Font role="font" uri="font:LargeBoldSystemFont" size="36" />
+        </Label>
+        <Label id="serverSub" translation="[72, 102]" width="1020" height="34" color="#4FD1FFFF" text="Servidor conectado">
+            <Font role="font" uri="font:MediumSystemFont" size="23" />
+        </Label>
+        <Label id="accountMeta" translation="[72, 148]" width="1100" height="34" color="#9AB6CCFF" text="Estado: Activo">
+            <Font role="font" uri="font:SmallSystemFont" size="21" />
+        </Label>
+
+        <!-- Right Status Pill -->
+        <Rectangle translation="[1260, 62]" width="280" height="128" color="#091520E6" />
+        <Label id="statTitle" translation="[1280, 78]" width="240" height="28" color="#7FA3BEFF" horizAlign="center" text="CONEXIONES">
+            <Font role="font" uri="font:SmallBoldSystemFont" size="18" />
+        </Label>
+        <Label id="statConns" translation="[1280, 110]" width="240" height="44" color="#4FD1FFFF" horizAlign="center" text="0 / 1">
+            <Font role="font" uri="font:LargeBoldSystemFont" size="34" />
+        </Label>
+        <Label id="statFavs" translation="[1280, 156]" width="240" height="26" color="#FFC629FF" horizAlign="center" text="0 Favoritos">
+            <Font role="font" uri="font:SmallBoldSystemFont" size="18" />
+        </Label>
+
+        <!-- Quick Launch Section -->
+        <Label translation="[36, 252]" width="500" height="36" color="#C5D8E8FF" text="ACCESO RAPIDO">
+            <Font role="font" uri="font:SmallBoldSystemFont" size="21" />
+        </Label>
+
+        <!-- 4 Quick Launch Cards -->
+        <Group id="tile0" translation="[36, 298]">
+            <Rectangle id="tBorder0" width="366" height="162" color="#1B354CFF" />
+            <Rectangle id="tBg0" translation="[3, 3]" width="360" height="156" color="#112436EB" />
+            <Poster translation="[28, 32]" width="54" height="54" uri="pkg:/images/icon_live.png" blendColor="#4FD1FFFF" />
+            <Label translation="[28, 98]" width="310" height="36" color="#FFFFFFFF" text="TV en Vivo">
+                <Font role="font" uri="font:MediumBoldSystemFont" size="26" />
+            </Label>
+            <Label translation="[28, 128]" width="310" height="24" color="#8BAAC2FF" text="Canales, categorias y EPG">
+                <Font role="font" uri="font:SmallSystemFont" size="17" />
+            </Label>
+        </Group>
+
+        <Group id="tile1" translation="[426, 298]">
+            <Rectangle id="tBorder1" width="366" height="162" color="#1B354CFF" />
+            <Rectangle id="tBg1" translation="[3, 3]" width="360" height="156" color="#112436EB" />
+            <Poster translation="[28, 32]" width="54" height="54" uri="pkg:/images/icon_movies.png" blendColor="#C4B5FDFF" />
+            <Label translation="[28, 98]" width="310" height="36" color="#FFFFFFFF" text="Peliculas (VOD)">
+                <Font role="font" uri="font:MediumBoldSystemFont" size="26" />
+            </Label>
+            <Label translation="[28, 128]" width="310" height="24" color="#8BAAC2FF" text="Catalogo, sinopsis y rating">
+                <Font role="font" uri="font:SmallSystemFont" size="17" />
+            </Label>
+        </Group>
+
+        <Group id="tile2" translation="[816, 298]">
+            <Rectangle id="tBorder2" width="366" height="162" color="#1B354CFF" />
+            <Rectangle id="tBg2" translation="[3, 3]" width="360" height="156" color="#112436EB" />
+            <Poster translation="[28, 32]" width="54" height="54" uri="pkg:/images/icon_series.png" blendColor="#6EE7B7FF" />
+            <Label translation="[28, 98]" width="310" height="36" color="#FFFFFFFF" text="Series">
+                <Font role="font" uri="font:MediumBoldSystemFont" size="26" />
+            </Label>
+            <Label translation="[28, 128]" width="310" height="24" color="#8BAAC2FF" text="Temporadas y episodios">
+                <Font role="font" uri="font:SmallSystemFont" size="17" />
+            </Label>
+        </Group>
+
+        <Group id="tile3" translation="[1206, 298]">
+            <Rectangle id="tBorder3" width="368" height="162" color="#1B354CFF" />
+            <Rectangle id="tBg3" translation="[3, 3]" width="362" height="156" color="#112436EB" />
+            <Poster translation="[28, 32]" width="54" height="54" uri="pkg:/images/icon_favorites.png" blendColor="#FFC629FF" />
+            <Label translation="[28, 98]" width="310" height="36" color="#FFFFFFFF" text="Favoritos">
+                <Font role="font" uri="font:MediumBoldSystemFont" size="26" />
+            </Label>
+            <Label translation="[28, 128]" width="310" height="24" color="#8BAAC2FF" text="Tus canales y titulos guardados">
+                <Font role="font" uri="font:SmallSystemFont" size="17" />
+            </Label>
+        </Group>
+
+        <!-- Recently Watched -->
+        <Label translation="[36, 494]" width="600" height="36" color="#C5D8E8FF" text="VISTOS RECIENTEMENTE">
+            <Font role="font" uri="font:SmallBoldSystemFont" size="21" />
+        </Label>
+
+        <MarkupGrid id="recentsGrid" translation="[36, 540]"
+                    itemComponentName="SimpleCard"
+                    numColumns="4"
+                    numRows="3"
+                    itemSize="[356, 114]"
+                    itemSpacing="[34, 24]"
+                    drawFocusFeedback="false"
+                    vertFocusAnimationStyle="floatingFocus" />
+
+        <Label id="emptyRecents" translation="[36, 560]" width="1538" height="120" color="#7393ADFF" horizAlign="center" vertAlign="center"
+               text="Aun no has reproducido ningun canal o pelicula. Elige una seccion arriba o en el menu izquierdo.">
+            <Font role="font" uri="font:MediumSystemFont" size="23" />
+        </Label>
+    </children>
+</component>

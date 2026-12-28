@@ -1,0 +1,14 @@
+{
+  "rootDir": "src",
+  "stagingDir": "out/staging",
+  "outFile": "dist/DWxtream.zip",
+  "createPackage": true,
+  "retainStagingDir": false,
+  "diagnosticFilters": [],
+  "files": [
+    "manifest",
+    "source/**/*",
+    "components/**/*",
+    "images/**/*"
+  ]
+}

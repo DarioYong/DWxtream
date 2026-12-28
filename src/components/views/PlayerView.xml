@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="PlayerView" extends="Group">
+    <interface>
+        <field id="playConfig" type="assocarray" onChange="onPlayConfigChange" />
+        <field id="epgData" type="assocarray" onChange="onEpgDataChange" />
+        <field id="requestEpg" type="string" alwaysNotify="true" />
+        <field id="channelChanged" type="assocarray" alwaysNotify="true" />
+        <field id="closePlayer" type="boolean" alwaysNotify="true" />
+        <function name="stopPlayback" />
+        <function name="focusPlayer" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/source/utils/FormatUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/views/PlayerView.brs" />
+
+    <children>
+        <!-- Black background behind video -->
+        <Rectangle width="1920" height="1080" color="#000000FF" />
+
+        <!-- Native Roku Video Node -->
+        <Video id="video" width="1920" height="1080" enableUI="false" />
+
+        <!-- Buffering Pill -->
+        <Group id="bufferingGroup" translation="[740, 480]" visible="false">
+            <Rectangle width="440" height="96" color="#08141FE6" />
+            <Rectangle width="440" height="4" color="#12A0E7FF" />
+            <Label id="bufferingLabel" width="440" height="96" color="#FFFFFFFF" horizAlign="center" vertAlign="center" text="Cargando transmision...">
+                <Font role="font" uri="font:MediumBoldSystemFont" size="25" />
+            </Label>
+        </Group>
+
+        <!-- Error Overlay -->
+        <Group id="errorGroup" translation="[460, 360]" visible="false">
+            <Rectangle width="1000" height="320" color="#0B1622F5" />
+            <Rectangle width="1000" height="5" color="#EF4444FF" />
+            <Label translation="[40, 28]" width="920" height="44" color="#FF7A7AFF" horizAlign="center" text="No se pudo reproducir el stream">
+                <Font role="font" uri="font:LargeBoldSystemFont" size="32" />
+            </Label>
+            <Label id="errorDetail" translation="[40, 88]" width="920" height="110" color="#D6E4F0FF" horizAlign="center" vertAlign="center" wrap="true" numLines="4" text="">
+                <Font role="font" uri="font:SmallSystemFont" size="21" />
+            </Label>
+            <Label id="errorHint" translation="[40, 224]" width="920" height="68" color="#4FD1FFFF" horizAlign="center" vertAlign="center" wrap="true" numLines="2"
+                   text="OK: Reintentar   |   *: Cambiar formato (HLS / TS)   |   Back: Volver">
+                <Font role="font" uri="font:SmallBoldSystemFont" size="21" />
+            </Label>
+        </Group>
+
+        <!-- Kodi Estuary Style Bottom OSD -->
+        <Group id="osdGroup" visible="true">
+            <!-- Top Slim Bar -->
+            <Rectangle width="1920" height="72" color="#060E16CC" />
+            <Poster translation="[36, 12]" width="210" height="48" uri="pkg:/images/logo_dwxtream.png" />
+            <Label id="osdClock" translation="[1680, 14]" width="200" height="44" color="#FFFFFFFF" horizAlign="right" vertAlign="center" text="00:00">
+                <Font role="font" uri="font:MediumBoldSystemFont" size="28" />
+            </Label>
+
+            <!-- Bottom Main Info Panel -->
+            <Rectangle translation="[0, 816]" width="1920" height="264" color="#07121CE8" />
+            <Rectangle translation="[0, 816]" width="1920" height="4" color="#12A0E7FF" />
+
+            <!-- Channel/Poster Thumb -->
+            <Rectangle translation="[48, 848]" width="180" height="148" color="#0E1E2DFF" />
+            <Poster id="osdThumb" translation="[54, 854]" width="168" height="136" loadDisplayMode="scaleToFit"
+                    loadingBitmapUri="pkg:/images/placeholder_channel.png"
+                    failedBitmapUri="pkg:/images/placeholder_channel.png" />
+
+            <!-- Mode Badge (LIVE / VOD / PAUSED) -->
+            <Rectangle id="modeBadgeBg" translation="[256, 848]" width="136" height="34" color="#16A34AFF" />
+            <Label id="modeBadgeText" translation="[256, 848]" width="136" height="34" color="#FFFFFFFF" horizAlign="center" vertAlign="center" text="EN VIVO">
+                <Font role="font" uri="font:SmallBoldSystemFont" size="18" />
+            </Label>
+
+            <Label id="formatBadge" translation="[408, 848]" width="220" height="34" color="#7FA3BEFF" vertAlign="center" text="HLS">
+                <Font role="font" uri="font:SmallBoldSystemFont" size="18" />
+            </Label>
+
+            <Label id="osdStateLabel" translation="[1560, 848]" width="312" height="34" color="#4FD1FFFF" horizAlign="right" vertAlign="center" text="REPRODUCIENDO">
+                <Font role="font" uri="font:SmallBoldSystemFont" size="19" />
+            </Label>
+
+            <!-- Title -->
+            <Label id="osdTitle" translation="[256, 892]" width="1600" height="46" color="#FFFFFFFF" ellipsizeOnBoundary="true" text="">
+                <Font role="font" uri="font:LargeBoldSystemFont" size="34" />
+            </Label>
+
+            <!-- EPG Subtitle (Live TV) -->
+            <Label id="osdSubtitle" translation="[256, 944]" width="1600" height="36" color="#A6C4DAFF" ellipsizeOnBoundary="true" text="">
+                <Font role="font" uri="font:MediumSystemFont" size="22" />
+            </Label>
+
+            <!-- VOD Progress Bar (Hidden in Live TV) -->
+            <Group id="progressGroup" translation="[256, 988]" visible="false">
+                <Label id="timeElapsed" translation="[0, -4]" width="130" height="28" color="#E6F2FCFF" text="00:00">
+                    <Font role="font" uri="font:SmallBoldSystemFont" size="19" />
+                </Label>
+                <Rectangle translation="[140, 6]" width="1320" height="10" color="#1C374EFF" />
+                <Rectangle id="progressFill" translation="[140, 6]" width="0" height="10" color="#12A0E7FF" />
+                <Label id="timeTotal" translation="[1480, -4]" width="136" height="28" color="#9AB6CCFF" horizAlign="right" text="00:00">
+                    <Font role="font" uri="font:SmallBoldSystemFont" size="19" />
+                </Label>
+            </Group>
+
+            <!-- Bottom Key Hints -->
+            <Label id="osdHints" translation="[48, 1028]" width="1824" height="34" color="#7FA3BEFF" vertAlign="center"
+                   text="OK: Mostrar/Ocultar Info   |   ▲/▼: Cambiar canal   |   Play/Pause: Pausar   |   *: Alternar HLS/TS   |   Back: Salir">
+                <Font role="font" uri="font:SmallSystemFont" size="19" />
+            </Label>
+        </Group>
+
+        <Timer id="osdTimer" duration="5.5" repeat="false" />
+        <Timer id="progressTimer" duration="1.0" repeat="true" />
+    </children>
+</component>

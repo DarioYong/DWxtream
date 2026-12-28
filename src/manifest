@@ -1,0 +1,24 @@
+# DWxtream - Roku IPTV Xtream Codes Client (Kodi Estuary UI)
+title=DWxtream
+subtitle=Xtream Codes IPTV Player
+major_version=1
+minor_version=0
+build_version=1
+
+# Channel Icons (Roku Home Screen)
+mm_icon_focus_hd=pkg:/images/mm_icon_focus_hd.png
+mm_icon_focus_fhd=pkg:/images/mm_icon_focus_fhd.png
+mm_icon_side_hd=pkg:/images/mm_icon_side_hd.png
+mm_icon_side_fhd=pkg:/images/mm_icon_side_fhd.png
+
+# Splash Screen
+splash_screen_hd=pkg:/images/splash_screen_hd.png
+splash_screen_fhd=pkg:/images/splash_screen_fhd.png
+splash_color=#09131C
+splash_min_time=1200
+
+# UI Resolution (1920x1080 FHD native, scales cleanly to HD)
+ui_resolutions=fhd
+
+# Supports local & remote streams
+supports_input_launch=1

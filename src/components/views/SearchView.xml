@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="SearchView" extends="Group">
+    <interface>
+        <field id="searchResults" type="array" onChange="onResultsChange" />
+        <field id="isLoading" type="boolean" value="false" onChange="onLoadingChange" />
+        <field id="keyboardResult" type="assocarray" onChange="onKeyboardResult" />
+        <field id="openKeyboard" type="assocarray" alwaysNotify="true" />
+        <field id="executeSearch" type="string" alwaysNotify="true" />
+        <field id="selectItem" type="assocarray" alwaysNotify="true" />
+        <field id="toggleFavorite" type="assocarray" alwaysNotify="true" />
+        <field id="exitLeft" type="boolean" alwaysNotify="true" />
+        <function name="focusView" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/source/utils/FormatUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/views/SearchView.brs" />
+
+    <children>
+        <!-- Search Box Bar -->
+        <Group id="searchBox" translation="[36, 28]">
+            <Rectangle id="searchBorder" width="1538" height="74" color="#4FD1FFFF" />
+            <Rectangle id="searchBg" translation="[3, 3]" width="1532" height="68" color="#112436EE" />
+            <Poster translation="[24, 17]" width="38" height="38" uri="pkg:/images/icon_search.png" blendColor="#4FD1FFFF" />
+            <Label id="queryLabel" translation="[82, 0]" width="1410" height="74" color="#C5D8E8FF" vertAlign="center"
+                   text="Presiona OK para buscar canales, peliculas o series...">
+                <Font role="font" uri="font:MediumSystemFont" size="25" />
+            </Label>
+        </Group>
+
+        <Label id="statusLabel" translation="[36, 118]" width="1538" height="36" color="#7FA3BEFF" text="">
+            <Font role="font" uri="font:SmallBoldSystemFont" size="20" />
+        </Label>
+
+        <MarkupGrid id="resultsGrid" translation="[36, 166]"
+                    itemComponentName="SimpleCard"
+                    numColumns="4"
+                    numRows="5"
+                    itemSize="[356, 114]"
+                    itemSpacing="[34, 24]"
+                    drawFocusFeedback="false"
+                    vertFocusAnimationStyle="floatingFocus" />
+
+        <Label id="emptyLabel" translation="[36, 320]" width="1538" height="120" color="#7999B2FF" horizAlign="center" vertAlign="center" visible="true"
+               text="Busca por nombre en TV en Vivo, Peliculas y Series de tu servidor Xtream.">
+            <Font role="font" uri="font:MediumSystemFont" size="24" />
+        </Label>
+    </children>
+</component>

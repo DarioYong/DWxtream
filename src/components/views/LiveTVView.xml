@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="LiveTVView" extends="Group">
+    <interface>
+        <field id="categories" type="array" onChange="onCategoriesChange" />
+        <field id="channels" type="array" onChange="onChannelsChange" />
+        <field id="epgData" type="assocarray" onChange="onEpgDataChange" />
+        <field id="isLoading" type="boolean" value="false" onChange="onLoadingChange" />
+        <field id="categorySelected" type="string" alwaysNotify="true" />
+        <field id="requestEpg" type="string" alwaysNotify="true" />
+        <field id="playChannel" type="assocarray" alwaysNotify="true" />
+        <field id="toggleFavorite" type="assocarray" alwaysNotify="true" />
+        <field id="exitLeft" type="boolean" alwaysNotify="true" />
+        <function name="focusView" />
+        <function name="refreshFavorites" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/source/utils/FormatUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Registry.brs" />
+    <script type="text/brightscript" uri="pkg:/components/views/LiveTVView.brs" />
+
+    <children>
+        <!-- Column 1: Categories Panel -->
+        <Rectangle translation="[24, 24]" width="348" height="884" color="#0C1925D9" />
+        <Label translation="[42, 36]" width="312" height="32" color="#4FD1FFFF" text="CATEGORIAS">
+            <Font role="font" uri="font:SmallBoldSystemFont" size="19" />
+        </Label>
+        <Rectangle translation="[42, 74]" width="312" height="2" color="#1B3850FF" />
+        <MarkupList id="categoryList" translation="[30, 88]"
+                    itemComponentName="CategoryItem"
+                    itemSize="[336, 60]"
+                    itemSpacing="[0, 6]"
+                    numRows="12"
+                    drawFocusFeedback="false"
+                    vertFocusAnimationStyle="floatingFocus" />
+
+        <!-- Column 2: Channels List -->
+        <Rectangle translation="[392, 24]" width="684" height="884" color="#0C1925D9" />
+        <Label id="channelsHeader" translation="[412, 36]" width="644" height="32" color="#4FD1FFFF" text="CANALES">
+            <Font role="font" uri="font:SmallBoldSystemFont" size="19" />
+        </Label>
+        <Rectangle translation="[412, 74]" width="644" height="2" color="#1B3850FF" />
+
+        <MarkupList id="channelList" translation="[402, 88]"
+                    itemComponentName="ChannelItem"
+                    itemSize="[664, 76]"
+                    itemSpacing="[0, 6]"
+                    numRows="10"
+                    drawFocusFeedback="false"
+                    vertFocusAnimationStyle="floatingFocus" />
+
+        <Label id="channelsEmpty" translation="[412, 360]" width="644" height="100" color="#7FA3BEFF" horizAlign="center" vertAlign="center" visible="false"
+               text="No hay canales en esta categoria.">
+            <Font role="font" uri="font:MediumSystemFont" size="24" />
+        </Label>
+
+        <!-- Column 3: Kodi Channel Info & Live EPG Panel -->
+        <Rectangle translation="[1096, 24]" width="490" height="884" color="#0B1824E6" />
+        <Rectangle translation="[1096, 24]" width="490" height="4" color="#12A0E7FF" />
+
+        <Rectangle translation="[1126, 54]" width="430" height="220" color="#060D14FF" />
+        <Poster id="previewLogo" translation="[1166, 74]" width="350" height="180" loadDisplayMode="scaleToFit"
+                loadingBitmapUri="pkg:/images/placeholder_channel.png"
+                failedBitmapUri="pkg:/images/placeholder_channel.png" />
+
+        <Label id="previewTitle" translation="[1126, 294]" width="430" height="72" color="#FFFFFFFF" wrap="true" numLines="2" ellipsizeOnBoundary="true"
+               text="Selecciona un canal">
+            <Font role="font" uri="font:MediumBoldSystemFont" size="28" />
+        </Label>
+        <Label id="previewMeta" translation="[1126, 370]" width="430" height="30" color="#4FD1FFFF" text="">
+            <Font role="font" uri="font:SmallBoldSystemFont" size="19" />
+        </Label>
+
+        <Rectangle translation="[1126, 414]" width="430" height="2" color="#1C3952FF" />
+        <Label translation="[1126, 430]" width="430" height="30" color="#7FA3BEFF" text="GUIA DE PROGRAMACION (EPG)">
+            <Font role="font" uri="font:SmallBoldSystemFont" size="18" />
+        </Label>
+
+        <!-- Now Playing EPG -->
+        <Rectangle translation="[1126, 472]" width="430" height="164" color="#102436EE" />
+        <Rectangle translation="[1126, 472]" width="5" height="164" color="#22C55EFF" />
+        <Label id="epgNowBadge" translation="[1146, 484]" width="390" height="26" color="#4ADE80FF" text="AHORA">
+            <Font role="font" uri="font:SmallBoldSystemFont" size="17" />
+        </Label>
+        <Label id="epgNowTitle" translation="[1146, 514]" width="390" height="36" color="#FFFFFFFF" ellipsizeOnBoundary="true" text="Sin informacion EPG">
+            <Font role="font" uri="font:MediumBoldSystemFont" size="22" />
+        </Label>
+        <Label id="epgNowDesc" translation="[1146, 554]" width="390" height="72" color="#A6C0D4FF" wrap="true" numLines="3" ellipsizeOnBoundary="true" text="">
+            <Font role="font" uri="font:SmallSystemFont" size="18" />
+        </Label>
+
+        <!-- Next EPG -->
+        <Rectangle translation="[1126, 654]" width="430" height="122" color="#0E1E2DCC" />
+        <Label id="epgNextBadge" translation="[1146, 666]" width="390" height="24" color="#7FA3BEFF" text="A CONTINUACION">
+            <Font role="font" uri="font:SmallBoldSystemFont" size="16" />
+        </Label>
+        <Label id="epgNextTitle" translation="[1146, 696]" width="390" height="68" color="#D2E2EEFF" wrap="true" numLines="2" ellipsizeOnBoundary="true" text="--">
+            <Font role="font" uri="font:SmallBoldSystemFont" size="20" />
+        </Label>
+
+        <!-- Remote action hint -->
+        <Label translation="[1126, 804]" width="430" height="78" color="#7999B2FF" wrap="true" numLines="3"
+               text="OK: Reproducir canal en pantalla completa&#xA;*: Agregar o quitar de Favoritos">
+            <Font role="font" uri="font:SmallSystemFont" size="19" />
+        </Label>
+
+        <Timer id="epgTimer" duration="0.4" repeat="false" />
+    </children>
+</component>

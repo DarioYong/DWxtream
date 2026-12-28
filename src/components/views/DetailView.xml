@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="DetailView" extends="Group">
+    <interface>
+        <field id="baseItem" type="assocarray" onChange="onBaseItemChange" />
+        <field id="detailData" type="assocarray" onChange="onDetailDataChange" />
+        <field id="isLoading" type="boolean" value="false" onChange="onLoadingChange" />
+        <field id="playMedia" type="assocarray" alwaysNotify="true" />
+        <field id="toggleFavorite" type="assocarray" alwaysNotify="true" />
+        <field id="closeDetail" type="boolean" alwaysNotify="true" />
+        <function name="focusView" />
+        <function name="refreshFavoriteButton" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/source/utils/FormatUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Registry.brs" />
+    <script type="text/brightscript" uri="pkg:/components/views/DetailView.brs" />
+
+    <children>
+        <!-- Backdrop + Kodi Dark Scrim -->
+        <Poster id="backdrop" width="1610" height="932" loadDisplayMode="scaleToZoom" opacity="0.24" />
+        <Rectangle width="1610" height="932" color="#08131ED9" />
+
+        <!-- Left Poster Card -->
+        <Rectangle translation="[48, 42]" width="336" height="496" color="#1B364EFF" />
+        <Poster id="poster" translation="[52, 46]" width="328" height="488" loadDisplayMode="scaleToZoom"
+                loadingBitmapUri="pkg:/images/placeholder_poster.png"
+                failedBitmapUri="pkg:/images/placeholder_poster.png" />
+
+        <!-- Metadata box below poster -->
+        <Rectangle translation="[48, 558]" width="336" height="320" color="#0D1C2AE0" />
+        <Label id="metaRating" translation="[68, 578]" width="296" height="34" color="#FFC629FF" text="">
+            <Font role="font" uri="font:MediumBoldSystemFont" size="23" />
+        </Label>
+        <Label id="metaGenre" translation="[68, 622]" width="296" height="60" color="#A2BDD2FF" wrap="true" numLines="2" ellipsizeOnBoundary="true" text="">
+            <Font role="font" uri="font:SmallSystemFont" size="19" />
+        </Label>
+        <Label id="metaDate" translation="[68, 694]" width="296" height="32" color="#8AA6BDFF" text="">
+            <Font role="font" uri="font:SmallSystemFont" size="19" />
+        </Label>
+        <Label id="metaDuration" translation="[68, 732]" width="296" height="32" color="#8AA6BDFF" text="">
+            <Font role="font" uri="font:SmallSystemFont" size="19" />
+        </Label>
+        <Label id="metaDirector" translation="[68, 774]" width="296" height="86" color="#7FA0B8FF" wrap="true" numLines="3" ellipsizeOnBoundary="true" text="">
+            <Font role="font" uri="font:SmallSystemFont" size="18" />
+        </Label>
+
+        <!-- Right Details Header -->
+        <Label id="titleLabel" translation="[428, 42]" width="1130" height="58" color="#FFFFFFFF" ellipsizeOnBoundary="true" text="Cargando...">
+            <Font role="font" uri="font:LargeBoldSystemFont" size="42" />
+        </Label>
+        <Rectangle translation="[428, 108]" width="1130" height="3" color="#12A0E7AA" />
+
+        <Label id="plotLabel" translation="[428, 126]" width="1130" height="122" color="#D2E2EEFF" wrap="true" numLines="4" ellipsizeOnBoundary="true" text="">
+            <Font role="font" uri="font:SmallSystemFont" size="22" />
+        </Label>
+        <Label id="castLabel" translation="[428, 254]" width="1130" height="32" color="#87A6BEFF" ellipsizeOnBoundary="true" text="">
+            <Font role="font" uri="font:SmallSystemFont" size="19" />
+        </Label>
+
+        <!-- Action Buttons Row -->
+        <Group id="btnPlay" translation="[428, 304]">
+            <Rectangle id="playBorder" width="320" height="64" color="#4FD1FFFF" />
+            <Rectangle id="playBg" translation="[3, 3]" width="314" height="58" color="#12A0E7FF" />
+            <Poster translation="[28, 15]" width="32" height="32" uri="pkg:/images/icon_play.png" />
+            <Label id="playText" translation="[72, 0]" width="230" height="64" color="#FFFFFFFF" vertAlign="center" text="REPRODUCIR">
+                <Font role="font" uri="font:MediumBoldSystemFont" size="23" />
+            </Label>
+        </Group>
+
+        <Group id="btnFav" translation="[772, 304]">
+            <Rectangle id="favBorder" width="320" height="64" color="#264763FF" />
+            <Rectangle id="favBg" translation="[3, 3]" width="314" height="58" color="#112436FF" />
+            <Label id="favText" translation="[0, 0]" width="320" height="64" color="#E5F1FAFF" horizAlign="center" vertAlign="center" text="★ AGREGAR FAVORITO">
+                <Font role="font" uri="font:SmallBoldSystemFont" size="21" />
+            </Label>
+        </Group>
+
+        <Group id="btnBack" translation="[1116, 304]">
+            <Rectangle id="backBorder" width="220" height="64" color="#264763FF" />
+            <Rectangle id="backBg" translation="[3, 3]" width="214" height="58" color="#112436FF" />
+            <Label translation="[0, 0]" width="220" height="64" color="#C5D8E8FF" horizAlign="center" vertAlign="center" text="VOLVER">
+                <Font role="font" uri="font:SmallBoldSystemFont" size="21" />
+            </Label>
+        </Group>
+
+        <!-- Series Seasons & Episodes Section -->
+        <Group id="seriesSection" translation="[428, 392]" visible="false">
+            <Label translation="[0, 0]" width="280" height="30" color="#4FD1FFFF" text="TEMPORADAS">
+                <Font role="font" uri="font:SmallBoldSystemFont" size="18" />
+            </Label>
+            <Label id="episodesHeader" translation="[300, 0]" width="830" height="30" color="#4FD1FFFF" text="EPISODIOS">
+                <Font role="font" uri="font:SmallBoldSystemFont" size="18" />
+            </Label>
+
+            <!-- Seasons List -->
+            <MarkupList id="seasonList" translation="[0, 38]"
+                        itemComponentName="CategoryItem"
+                        itemSize="[278, 56]"
+                        itemSpacing="[0, 6]"
+                        numRows="7"
+                        drawFocusFeedback="false"
+                        vertFocusAnimationStyle="floatingFocus" />
+
+            <!-- Episodes List -->
+            <MarkupList id="episodeList" translation="[300, 38]"
+                        itemComponentName="EpisodeItem"
+                        itemSize="[840, 78]"
+                        itemSpacing="[0, 8]"
+                        numRows="5"
+                        drawFocusFeedback="false"
+                        vertFocusAnimationStyle="floatingFocus" />
+        </Group>
+
+        <Label id="loadingLabel" translation="[428, 430]" width="1130" height="80" color="#4FD1FFFF" horizAlign="center" vertAlign="center" visible="false"
+               text="Cargando detalles del servidor Xtream...">
+            <Font role="font" uri="font:MediumSystemFont" size="25" />
+        </Label>
+    </children>
+</component>

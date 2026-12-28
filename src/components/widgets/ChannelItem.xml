@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="ChannelItem" extends="Group">
+    <interface>
+        <field id="itemContent" type="node" onChange="onContentChange" />
+        <field id="itemHasFocus" type="boolean" onChange="onFocusChange" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/components/widgets/ChannelItem.brs" />
+
+    <children>
+        <Rectangle id="bg" width="664" height="76" color="#112130CC" />
+        <Rectangle id="accentBar" width="5" height="76" color="#4FD1FFFF" visible="false" />
+        <Label id="numLabel" translation="[16, 18]" width="64" height="40" color="#7FA3BEFF" horizAlign="right" vertAlign="center">
+            <Font role="font" uri="font:SmallBoldSystemFont" size="21" />
+        </Label>
+        <Rectangle id="logoBg" translation="[92, 12]" width="76" height="52" color="#09131CEE" />
+        <Poster id="logo" translation="[96, 15]" width="68" height="46" loadDisplayMode="scaleToFit"
+                loadingBitmapUri="pkg:/images/placeholder_channel.png"
+                failedBitmapUri="pkg:/images/placeholder_channel.png" />
+        <Label id="title" translation="[184, 18]" width="420" height="40" color="#E6F0F8FF" vertAlign="center" ellipsizeOnBoundary="true">
+            <Font role="font" uri="font:MediumBoldSystemFont" size="24" />
+        </Label>
+        <Poster id="favIcon" translation="[616, 22]" width="30" height="30" uri="pkg:/images/icon_star_filled.png" visible="false" />
+    </children>
+</component>

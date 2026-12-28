@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="LoginView" extends="Group">
+    <interface>
+        <field id="initialCredentials" type="assocarray" onChange="onInitialCredentials" />
+        <field id="allowCancel" type="boolean" value="false" onChange="onAllowCancelChange" />
+        <field id="isLoading" type="boolean" value="false" onChange="onLoadingChange" />
+        <field id="errorMessage" type="string" value="" onChange="onErrorChange" />
+        <field id="submitCredentials" type="assocarray" alwaysNotify="true" />
+        <field id="cancelRequested" type="boolean" alwaysNotify="true" />
+        <field id="openKeyboard" type="assocarray" alwaysNotify="true" />
+        <field id="keyboardResult" type="assocarray" onChange="onKeyboardResult" />
+        <function name="focusView" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/source/utils/FormatUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/views/LoginView.brs" />
+
+    <children>
+        <Poster width="1920" height="1080" uri="pkg:/images/bg_estuary.png" />
+
+        <!-- Centered Kodi Estuary Card -->
+        <Rectangle translation="[460, 100]" width="1000" height="880" color="#0A1622F2" />
+        <Rectangle translation="[460, 100]" width="1000" height="5" color="#12A0E7FF" />
+        <Rectangle translation="[460, 978]" width="1000" height="2" color="#1C3952FF" />
+
+        <!-- Header -->
+        <Poster translation="[820, 136]" width="280" height="64" uri="pkg:/images/logo_dwxtream.png" />
+        <Label translation="[520, 212]" width="880" height="36" color="#92B0C7FF" horizAlign="center"
+               text="Conecta tu servidor local Xtream Codes (URL, Usuario y Contrasena)">
+            <Font role="font" uri="font:MediumSystemFont" size="23" />
+        </Label>
+
+        <!-- Field 0: Server URL -->
+        <Group id="row0" translation="[540, 282]">
+            <Label text="URL DEL SERVIDOR (Ej. http://192.168.1.50:8080)" width="840" height="28" color="#7FA3BEFF">
+                <Font role="font" uri="font:SmallBoldSystemFont" size="18" />
+            </Label>
+            <Rectangle id="border0" translation="[0, 32]" width="840" height="66" color="#21405BFF" />
+            <Rectangle id="bg0" translation="[3, 35]" width="834" height="60" color="#0F202FFF" />
+            <Label id="val0" translation="[22, 45]" width="796" height="40" color="#E8F3FCFF" vertAlign="center" ellipsizeOnBoundary="true"
+                   text="Presiona OK para escribir la URL...">
+                <Font role="font" uri="font:MediumSystemFont" size="24" />
+            </Label>
+        </Group>
+
+        <!-- Field 1: Username -->
+        <Group id="row1" translation="[540, 404]">
+            <Label text="USUARIO" width="840" height="28" color="#7FA3BEFF">
+                <Font role="font" uri="font:SmallBoldSystemFont" size="18" />
+            </Label>
+            <Rectangle id="border1" translation="[0, 32]" width="840" height="66" color="#21405BFF" />
+            <Rectangle id="bg1" translation="[3, 35]" width="834" height="60" color="#0F202FFF" />
+            <Label id="val1" translation="[22, 45]" width="796" height="40" color="#E8F3FCFF" vertAlign="center" ellipsizeOnBoundary="true"
+                   text="Presiona OK para escribir el usuario...">
+                <Font role="font" uri="font:MediumSystemFont" size="24" />
+            </Label>
+        </Group>
+
+        <!-- Field 2: Password -->
+        <Group id="row2" translation="[540, 526]">
+            <Label text="CONTRASENA" width="840" height="28" color="#7FA3BEFF">
+                <Font role="font" uri="font:SmallBoldSystemFont" size="18" />
+            </Label>
+            <Rectangle id="border2" translation="[0, 32]" width="840" height="66" color="#21405BFF" />
+            <Rectangle id="bg2" translation="[3, 35]" width="834" height="60" color="#0F202FFF" />
+            <Label id="val2" translation="[22, 45]" width="796" height="40" color="#E8F3FCFF" vertAlign="center" ellipsizeOnBoundary="true"
+                   text="Presiona OK para escribir la contrasena...">
+                <Font role="font" uri="font:MediumSystemFont" size="24" />
+            </Label>
+        </Group>
+
+        <!-- Field 3: Live Format Toggle -->
+        <Group id="row3" translation="[540, 648]">
+            <Label text="FORMATO DE STREAM TV EN VIVO (OK o Izq/Der para cambiar)" width="840" height="28" color="#7FA3BEFF">
+                <Font role="font" uri="font:SmallBoldSystemFont" size="18" />
+            </Label>
+            <Rectangle id="border3" translation="[0, 32]" width="840" height="60" color="#21405BFF" />
+            <Rectangle id="bg3" translation="[3, 35]" width="834" height="54" color="#0F202FFF" />
+            <Label id="val3" translation="[22, 42]" width="796" height="40" color="#4FD1FFFF" vertAlign="center"
+                   text="HLS (.m3u8)  -  Recomendado para Roku">
+                <Font role="font" uri="font:MediumBoldSystemFont" size="22" />
+            </Label>
+        </Group>
+
+        <!-- Error / Status message -->
+        <Label id="statusLabel" translation="[540, 756]" width="840" height="56" color="#FF6B6BFF" horizAlign="center" vertAlign="center" wrap="true" numLines="2">
+            <Font role="font" uri="font:SmallBoldSystemFont" size="21" />
+        </Label>
+
+        <!-- Action Buttons -->
+        <Group id="btnConnect" translation="[540, 828]">
+            <Rectangle id="border4" width="520" height="68" color="#12A0E7FF" />
+            <Rectangle id="bg4" translation="[3, 3]" width="514" height="62" color="#0F6DA1FF" />
+            <Label id="label4" translation="[0, 0]" width="520" height="68" color="#FFFFFFFF" horizAlign="center" vertAlign="center" text="CONECTAR AL SERVIDOR">
+                <Font role="font" uri="font:MediumBoldSystemFont" size="24" />
+            </Label>
+        </Group>
+
+        <Group id="btnCancel" translation="[1090, 828]" visible="false">
+            <Rectangle id="border5" width="290" height="68" color="#2B4963FF" />
+            <Rectangle id="bg5" translation="[3, 3]" width="284" height="62" color="#132535FF" />
+            <Label id="label5" translation="[0, 0]" width="290" height="68" color="#C5D6E6FF" horizAlign="center" vertAlign="center" text="CANCELAR">
+                <Font role="font" uri="font:MediumBoldSystemFont" size="23" />
+            </Label>
+        </Group>
+
+        <!-- Tip footer -->
+        <Label translation="[460, 922]" width="1000" height="36" color="#7494ADFF" horizAlign="center" vertAlign="center"
+               text="Consejo: Usa la app movil de Roku en tu telefono para escribir la URL y credenciales mas rapido.">
+            <Font role="font" uri="font:SmallSystemFont" size="19" />
+        </Label>
+    </children>
+</component>

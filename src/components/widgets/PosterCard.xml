@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="PosterCard" extends="Group">
+    <interface>
+        <field id="itemContent" type="node" onChange="onContentChange" />
+        <field id="itemHasFocus" type="boolean" onChange="onFocusChange" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/components/widgets/PosterCard.brs" />
+
+    <children>
+        <Rectangle id="border" width="218" height="348" color="#1B3246FF" />
+        <Rectangle id="cardBg" translation="[4, 4]" width="210" height="340" color="#0F1D2AFF" />
+        <Poster id="poster" translation="[4, 4]" width="210" height="284" loadDisplayMode="scaleToZoom"
+                loadingBitmapUri="pkg:/images/placeholder_poster.png"
+                failedBitmapUri="pkg:/images/placeholder_poster.png" />
+
+        <!-- Rating pill top-left -->
+        <Rectangle id="ratingBg" translation="[12, 12]" width="64" height="30" color="#07111BD9" visible="false" />
+        <Label id="ratingLabel" translation="[12, 12]" width="64" height="30" color="#FFC629FF" horizAlign="center" vertAlign="center" visible="false">
+            <Font role="font" uri="font:SmallBoldSystemFont" size="18" />
+        </Label>
+
+        <!-- Favorite star top-right -->
+        <Poster id="favIcon" translation="[176, 12]" width="28" height="28" uri="pkg:/images/icon_star_filled.png" visible="false" />
+
+        <!-- Title bar -->
+        <Rectangle id="titleBg" translation="[4, 288]" width="210" height="56" color="#0B1620F0" />
+        <Label id="title" translation="[12, 292]" width="194" height="48" color="#DCE8F3FF" numLines="2" wrap="true" vertAlign="center" ellipsizeOnBoundary="true">
+            <Font role="font" uri="font:SmallBoldSystemFont" size="18" />
+        </Label>
+    </children>
+</component>

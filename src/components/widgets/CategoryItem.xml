@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="CategoryItem" extends="Group">
+    <interface>
+        <field id="itemContent" type="node" onChange="onContentChange" />
+        <field id="itemHasFocus" type="boolean" onChange="onFocusChange" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/components/widgets/CategoryItem.brs" />
+
+    <children>
+        <Rectangle id="bg" width="336" height="60" color="#11202ECC" />
+        <Rectangle id="accentBar" width="5" height="60" color="#12A0E7FF" visible="false" />
+        <Label id="title" translation="[20, 12]" width="302" height="36" color="#C8D8E8FF" vertAlign="center" ellipsizeOnBoundary="true">
+            <Font role="font" uri="font:MediumSystemFont" size="23" />
+        </Label>
+    </children>
+</component>

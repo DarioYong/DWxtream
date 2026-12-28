@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="SettingsView" extends="Group">
+    <interface>
+        <field id="accountInfo" type="assocarray" onChange="onAccountInfoChange" />
+        <field id="actionTriggered" type="string" alwaysNotify="true" />
+        <field id="exitLeft" type="boolean" alwaysNotify="true" />
+        <function name="focusView" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/source/utils/FormatUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/views/SettingsView.brs" />
+
+    <children>
+        <!-- Left Card: Server & Account Details -->
+        <Rectangle translation="[36, 32]" width="660" height="848" color="#0B1824E6" />
+        <Rectangle translation="[36, 32]" width="660" height="4" color="#12A0E7FF" />
+        <Label translation="[68, 56]" width="596" height="36" color="#4FD1FFFF" text="CUENTA Y SERVIDOR XTREAM">
+            <Font role="font" uri="font:MediumBoldSystemFont" size="24" />
+        </Label>
+        <Rectangle translation="[68, 102]" width="596" height="2" color="#1B3850FF" />
+
+        <Label translation="[68, 130]" width="596" height="26" color="#7FA3BEFF" text="URL DEL SERVIDOR">
+            <Font role="font" uri="font:SmallBoldSystemFont" size="17" />
+        </Label>
+        <Label id="infoUrl" translation="[68, 158]" width="596" height="44" color="#FFFFFFFF" ellipsizeOnBoundary="true" text="--">
+            <Font role="font" uri="font:MediumSystemFont" size="23" />
+        </Label>
+
+        <Label translation="[68, 224]" width="596" height="26" color="#7FA3BEFF" text="USUARIO">
+            <Font role="font" uri="font:SmallBoldSystemFont" size="17" />
+        </Label>
+        <Label id="infoUser" translation="[68, 252]" width="596" height="40" color="#FFFFFFFF" text="--">
+            <Font role="font" uri="font:MediumSystemFont" size="23" />
+        </Label>
+
+        <Label translation="[68, 316]" width="596" height="26" color="#7FA3BEFF" text="ESTADO DE CUENTA">
+            <Font role="font" uri="font:SmallBoldSystemFont" size="17" />
+        </Label>
+        <Label id="infoStatus" translation="[68, 344]" width="596" height="40" color="#4ADE80FF" text="--">
+            <Font role="font" uri="font:MediumBoldSystemFont" size="23" />
+        </Label>
+
+        <Label translation="[68, 408]" width="596" height="26" color="#7FA3BEFF" text="FECHA DE VENCIMIENTO">
+            <Font role="font" uri="font:SmallBoldSystemFont" size="17" />
+        </Label>
+        <Label id="infoExp" translation="[68, 436]" width="596" height="40" color="#E6F0F8FF" text="--">
+            <Font role="font" uri="font:MediumSystemFont" size="23" />
+        </Label>
+
+        <Label translation="[68, 500]" width="596" height="26" color="#7FA3BEFF" text="CONEXIONES ACTIVAS / MAXIMAS">
+            <Font role="font" uri="font:SmallBoldSystemFont" size="17" />
+        </Label>
+        <Label id="infoConns" translation="[68, 528]" width="596" height="40" color="#E6F0F8FF" text="--">
+            <Font role="font" uri="font:MediumSystemFont" size="23" />
+        </Label>
+
+        <Label translation="[68, 592]" width="596" height="26" color="#7FA3BEFF" text="FORMATO DE STREAM TV EN VIVO">
+            <Font role="font" uri="font:SmallBoldSystemFont" size="17" />
+        </Label>
+        <Label id="infoFormat" translation="[68, 620]" width="596" height="40" color="#4FD1FFFF" text="HLS (.m3u8)">
+            <Font role="font" uri="font:MediumBoldSystemFont" size="23" />
+        </Label>
+
+        <Rectangle translation="[68, 710]" width="596" height="2" color="#1B3850FF" />
+        <Label translation="[68, 736]" width="596" height="110" color="#7999B2FF" wrap="true" numLines="4"
+               text="DWxtream v1.0.1 para Roku&#xA;Interfaz inspirada en Kodi Estuary.&#xA;Soporta Xtream Codes API local y remoto (HLS / MPEG-TS / VOD / Series / EPG).">
+            <Font role="font" uri="font:SmallSystemFont" size="19" />
+        </Label>
+
+        <!-- Right Card: Settings Actions -->
+        <Rectangle translation="[724, 32]" width="850" height="848" color="#0B1824E6" />
+        <Label translation="[756, 56]" width="786" height="36" color="#4FD1FFFF" text="OPCIONES Y CONFIGURACION">
+            <Font role="font" uri="font:MediumBoldSystemFont" size="24" />
+        </Label>
+        <Rectangle translation="[756, 102]" width="786" height="2" color="#1B3850FF" />
+
+        <!-- Option 0 -->
+        <Group translation="[756, 134]">
+            <Rectangle id="optBg0" width="786" height="96" color="#12A0E7EE" />
+            <Label id="optTitle0" translation="[28, 16]" width="730" height="34" color="#FFFFFFFF" text="Editar Servidor y Credenciales">
+                <Font role="font" uri="font:MediumBoldSystemFont" size="24" />
+            </Label>
+            <Label id="optDesc0" translation="[28, 52]" width="730" height="28" color="#D2E6F5FF" text="Cambiar la URL local de Xtream, usuario o contrasena">
+                <Font role="font" uri="font:SmallSystemFont" size="19" />
+            </Label>
+        </Group>
+
+        <!-- Option 1 -->
+        <Group translation="[756, 248]">
+            <Rectangle id="optBg1" width="786" height="96" color="#112232D9" />
+            <Label id="optTitle1" translation="[28, 16]" width="730" height="34" color="#E6F0F8FF" text="Cambiar Formato TV en Vivo (HLS / TS)">
+                <Font role="font" uri="font:MediumBoldSystemFont" size="24" />
+            </Label>
+            <Label id="optDesc1" translation="[28, 52]" width="730" height="28" color="#93B0C7FF" text="Actual: HLS (.m3u8) - Presiona OK para alternar">
+                <Font role="font" uri="font:SmallSystemFont" size="19" />
+            </Label>
+        </Group>
+
+        <!-- Option 2 -->
+        <Group translation="[756, 362]">
+            <Rectangle id="optBg2" width="786" height="96" color="#112232D9" />
+            <Label id="optTitle2" translation="[28, 16]" width="730" height="34" color="#E6F0F8FF" text="Recargar Listas y Categorias">
+                <Font role="font" uri="font:MediumBoldSystemFont" size="24" />
+            </Label>
+            <Label id="optDesc2" translation="[28, 52]" width="730" height="28" color="#93B0C7FF" text="Actualiza canales, peliculas y series desde tu servidor Xtream">
+                <Font role="font" uri="font:SmallSystemFont" size="19" />
+            </Label>
+        </Group>
+
+        <!-- Option 3 -->
+        <Group translation="[756, 476]">
+            <Rectangle id="optBg3" width="786" height="96" color="#112232D9" />
+            <Label id="optTitle3" translation="[28, 16]" width="730" height="34" color="#E6F0F8FF" text="Limpiar Vistos Recientemente">
+                <Font role="font" uri="font:MediumBoldSystemFont" size="24" />
+            </Label>
+            <Label id="optDesc3" translation="[28, 52]" width="730" height="28" color="#93B0C7FF" text="Elimina el historial reciente de la pantalla de Inicio">
+                <Font role="font" uri="font:SmallSystemFont" size="19" />
+            </Label>
+        </Group>
+
+        <!-- Option 4 -->
+        <Group translation="[756, 590]">
+            <Rectangle id="optBg4" width="786" height="96" color="#2A1620D9" />
+            <Label id="optTitle4" translation="[28, 16]" width="730" height="34" color="#FF8A8AFF" text="Cerrar Sesion y Borrar Credenciales">
+                <Font role="font" uri="font:MediumBoldSystemFont" size="24" />
+            </Label>
+            <Label id="optDesc4" translation="[28, 52]" width="730" height="28" color="#D69A9AFF" text="Desconecta este Roku del servidor Xtream actual">
+                <Font role="font" uri="font:SmallSystemFont" size="19" />
+            </Label>
+        </Group>
+    </children>
+</component>

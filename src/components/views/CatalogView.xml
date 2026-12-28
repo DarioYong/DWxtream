@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="CatalogView" extends="Group">
+    <interface>
+        <field id="mediaMode" type="string" value="vod" />
+        <field id="categories" type="array" onChange="onCategoriesChange" />
+        <field id="items" type="array" onChange="onItemsChange" />
+        <field id="isLoading" type="boolean" value="false" onChange="onLoadingChange" />
+        <field id="categorySelected" type="string" alwaysNotify="true" />
+        <field id="itemChosen" type="assocarray" alwaysNotify="true" />
+        <field id="toggleFavorite" type="assocarray" alwaysNotify="true" />
+        <field id="exitLeft" type="boolean" alwaysNotify="true" />
+        <function name="focusView" />
+        <function name="refreshFavorites" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/source/utils/FormatUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils/Registry.brs" />
+    <script type="text/brightscript" uri="pkg:/components/views/CatalogView.brs" />
+
+    <children>
+        <!-- Left Column: Categories -->
+        <Rectangle translation="[24, 24]" width="348" height="884" color="#0C1925D9" />
+        <Label translation="[42, 36]" width="312" height="32" color="#4FD1FFFF" text="CATEGORIAS">
+            <Font role="font" uri="font:SmallBoldSystemFont" size="19" />
+        </Label>
+        <Rectangle translation="[42, 74]" width="312" height="2" color="#1B3850FF" />
+        <MarkupList id="categoryList" translation="[30, 88]"
+                    itemComponentName="CategoryItem"
+                    itemSize="[336, 60]"
+                    itemSpacing="[0, 6]"
+                    numRows="12"
+                    drawFocusFeedback="false"
+                    vertFocusAnimationStyle="floatingFocus" />
+
+        <!-- Right Area: Header + Kodi Poster Wall -->
+        <Rectangle translation="[392, 24]" width="1194" height="884" color="#0B1722CC" />
+        <Label id="headerTitle" translation="[416, 36]" width="740" height="36" color="#4FD1FFFF" text="CATALOGO">
+            <Font role="font" uri="font:SmallBoldSystemFont" size="21" />
+        </Label>
+        <Label id="focusedTitle" translation="[1060, 36]" width="504" height="36" color="#D8E8F5FF" horizAlign="right" ellipsizeOnBoundary="true" text="">
+            <Font role="font" uri="font:SmallSystemFont" size="20" />
+        </Label>
+        <Rectangle translation="[416, 78]" width="1146" height="2" color="#1B3850FF" />
+
+        <MarkupGrid id="posterGrid" translation="[412, 96]"
+                    itemComponentName="PosterCard"
+                    numColumns="5"
+                    numRows="2"
+                    itemSize="[218, 348]"
+                    itemSpacing="[16, 22]"
+                    drawFocusFeedback="false"
+                    vertFocusAnimationStyle="floatingFocus" />
+
+        <Label id="emptyLabel" translation="[416, 360]" width="1146" height="120" color="#7FA3BEFF" horizAlign="center" vertAlign="center" visible="false"
+               text="No hay titulos en esta categoria.">
+            <Font role="font" uri="font:MediumSystemFont" size="25" />
+        </Label>
+    </children>
+</component>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="SimpleCard" extends="Group">
+    <interface>
+        <field id="itemContent" type="node" onChange="onContentChange" />
+        <field id="itemHasFocus" type="boolean" onChange="onFocusChange" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/components/widgets/SimpleCard.brs" />
+
+    <children>
+        <Rectangle id="border" width="356" height="114" color="#1B3246FF" />
+        <Rectangle id="bg" translation="[3, 3]" width="350" height="108" color="#10202EE8" />
+        <Rectangle id="thumbBg" translation="[14, 15]" width="96" height="84" color="#08121BFF" />
+        <Poster id="thumb" translation="[16, 17]" width="92" height="80" loadDisplayMode="scaleToFit"
+                loadingBitmapUri="pkg:/images/placeholder_channel.png"
+                failedBitmapUri="pkg:/images/placeholder_channel.png" />
+
+        <Rectangle id="badgeBg" translation="[124, 16]" width="118" height="26" color="#12A0E744" />
+        <Label id="badge" translation="[124, 16]" width="118" height="26" color="#4FD1FFFF" horizAlign="center" vertAlign="center">
+            <Font role="font" uri="font:SmallBoldSystemFont" size="15" />
+        </Label>
+
+        <Label id="title" translation="[124, 48]" width="214" height="52" color="#E8F1F8FF" numLines="2" wrap="true" vertAlign="top" ellipsizeOnBoundary="true">
+            <Font role="font" uri="font:SmallBoldSystemFont" size="20" />
+        </Label>
+    </children>
+</component>

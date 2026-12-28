@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="EpisodeItem" extends="Group">
+    <interface>
+        <field id="itemContent" type="node" onChange="onContentChange" />
+        <field id="itemHasFocus" type="boolean" onChange="onFocusChange" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/components/widgets/EpisodeItem.brs" />
+
+    <children>
+        <Rectangle id="bg" width="840" height="78" color="#112130CC" />
+        <Rectangle id="accentBar" width="5" height="78" color="#4FD1FFFF" visible="false" />
+        <Rectangle id="badgeBg" translation="[18, 19]" width="74" height="40" color="#173852FF" />
+        <Label id="epNum" translation="[18, 19]" width="74" height="40" color="#4FD1FFFF" horizAlign="center" vertAlign="center">
+            <Font role="font" uri="font:SmallBoldSystemFont" size="20" />
+        </Label>
+        <Label id="title" translation="[110, 14]" width="580" height="32" color="#E8F1F8FF" vertAlign="center" ellipsizeOnBoundary="true">
+            <Font role="font" uri="font:MediumBoldSystemFont" size="22" />
+        </Label>
+        <Label id="meta" translation="[110, 46]" width="580" height="24" color="#8AA6BDFF" vertAlign="center" ellipsizeOnBoundary="true">
+            <Font role="font" uri="font:SmallSystemFont" size="18" />
+        </Label>
+        <Poster id="playIcon" translation="[778, 22]" width="34" height="34" uri="pkg:/images/icon_play.png" blendColor="#4FD1FFFF" visible="false" />
+    </children>
+</component>
